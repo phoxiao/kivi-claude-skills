@@ -1,0 +1,12 @@
+tier: 2
+gate: observe  # off | observe | enforce
+commands:
+  smoke: "python3 -m unittest discover -s tools/dev-verify/tests -v"
+  full: "python3 -m unittest discover -s tools/dev-verify/tests -v"
+docs_only_globs:
+  - "*.md"
+  - "docs/**"
+protected_paths:
+  - "tools/dev-verify/core.py"
+  - "tools/dev-verify/dev_verify.py"
+  - "tools/dev-verify/hooks/**"

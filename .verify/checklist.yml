@@ -1,0 +1,27 @@
+items:
+  - id: global-hook-safety
+    paths:
+      - "tools/dev-verify/hooks/**"
+      - "tools/dev-verify/core.py"
+      - "tools/dev-verify/dev_verify.py"
+    incident_ref: ADR-0004
+    check: >-
+      Global chained Git hooks run on every repo on this machine. Verify Tier 3 fast-path stays <50ms,
+      repo-local .husky / .git/hooks are chained without recursion, and Local-Overlay repos never get
+      working-tree files or commit trailers modified.
+
+  - id: trusted-baseline-integrity
+    paths:
+      - "tools/dev-verify/core.py"
+    incident_ref: ADR-0005
+    check: >-
+      Verify feature branches read rules strictly via `git show <base>:...`, direct-on-main blocks mixed
+      Verification Asset + code commits, and Verification Receipts invalidate on any post-verify content change.
+
+  - id: skill-cross-agent-compat
+    paths:
+      - "skills/**"
+    incident_ref: ADR-0001
+    check: >-
+      Verify SKILL.md frontmatter is valid, references work across Claude Code / Codex / Antigravity,
+      and README.md reflects any added or renamed skills.
