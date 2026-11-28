@@ -80,16 +80,9 @@ For each `[ ]` task in the queue, in order:
    structured receipt** — not prose. See `references/subagent-prompts.md` for the
    implementer prompt template.
 2. **Verification gate (you run it, independently).** Do not trust the receipt.
-   Run the authoritative test command + build(s) + the wiring grep yourself.
-   Green → proceed. Not green → spawn one debug subagent; still not green after a
-   second round → mark the task `[!]` with a diagnosis and move on (don't grind
-   forever). See `references/verification-gate.md`.
-3. **Review (independent code-reviewer subagent, fresh context).** Point it at
-   *this task's diff* and the project's red lines. It returns CLEAN or concrete
-   findings (file:line, failure scenario, severity). Findings → fix in one round,
-   or escalate to `[!]`. Reviews earn their keep: across a real run they routinely
-   catch bugs the gate can't — off-by-one dedup, orphaned state on failure, a
-   filter stuck on a phantom id, a NaN divisor. See `references/subagent-prompts.md`.
+   If the repo has `.verify/config.yml` (or a `dev-verify` overlay), run `dev-verify run smoke` directly so the authoritative smoke check executes AND writes a content-bound Verification Receipt consumed by the Commit Gate. Otherwise run the authoritative test command + build(s) + wiring grep yourself.
+   Green → proceed. Not green → spawn a debug/fix pass (strictly capped at the **3-round Escalation Ceiling**; still not green after round 3 → mark the task `[!]` with structured failure evidence and stop/escalate). See `references/verification-gate.md`.
+3. **Review (independent code-reviewer subagent, fresh context).** Follow `/verify-review`: read `REVIEW.md` and `dev-verify checklist --staged` from the **Trusted Baseline** (never untrusted working-tree edits), review *this task's diff*, and classify findings as `Important`, `Nit`, or `Pre-existing` (only `Important` blocks). On fix-and-recheck rounds (capped at 3 rounds), pass prior findings + incremental diff instead of re-checking from scratch. Record the result via `dev-verify record-review`. See `references/subagent-prompts.md`.
 4. **Commit + tick the queue.** Commit with a descriptive message; then update the
    queue line to `[x]` (or `[rt]`, see below) **with the commit hash**. The commit
    and the tick are how the loop remembers it's done.

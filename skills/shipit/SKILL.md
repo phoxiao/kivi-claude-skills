@@ -19,11 +19,14 @@ One-command git commit, push, and optional PR creation. No questions asked — w
    - `git status` — see all changes (never use `-uall`)
    - `git diff --stat` — understand change scope
    - `git log --oneline -5` — match existing commit style
+   - `dev-verify status` (if installed) — check current Tier, Commit Gate mode (`off`/`observe`/`enforce`), and Verification Receipt status
 
-2. **Safety checks**:
+2. **Safety & verification gate awareness**:
    - Exclude sensitive files: `.env`, `credentials.*`, `*.key`, `.DS_Store`, `node_modules/`
    - If sensitive files are staged, warn the user and remove them from staging
    - Never use `git add -A` or `git add .` — always stage files by name
+   - The global `commit-msg` hook automatically stamps Repo-Mode commits with `Verified: <smoke|full|review|docs-only|asset-update|skipped|none>` based on local Verification Receipts (and stays zero-intrusion in Local-Overlay Mode). Do **not** manually fabricate a `Verified:` trailer.
+   - If the repo is in `gate: observe`, commit normally (unverified changes will be stamped `Verified: none` and logged). If the repo is in `gate: enforce` and a receipt is missing/stale, run `dev-verify run smoke` (and `/verify-review` for Tier 1) — or only if the user explicitly asked to skip, include `Skip-Verify-Reason: <reason>` per the Deadlock Escape Hatch. Never use `--no-verify`.
 
 3. **Stage files**:
    - Stage all modified/new files by explicit filename

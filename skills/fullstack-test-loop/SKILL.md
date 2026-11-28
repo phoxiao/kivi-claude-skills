@@ -50,9 +50,13 @@ until it knows it can't fix something and needs your input.
 
 ---
 
-## Phase 0: Stack Detection
+## Phase 0: Stack Detection & `dev-verify` Integration
 
-Before running anything, understand what this project contains. Read `references/stack-detection.md`
+Before running ad-hoc commands, check whether the repository is already onboarded to `dev-verify` (`dev-verify status` or `.verify/config.yml` / `.agents/skills/verify/SKILL.md`):
+- If onboarded, **prefer running `dev-verify run smoke`** (or `dev-verify run full` when full regression is requested) so the project's curated real-system harness runs AND issues a content-bound Verification Receipt for the Commit Gate.
+- Respect the **3-round Escalation Ceiling**: if a failure persists after 3 targeted fix rounds, stop and escalate structured evidence to the human. Never add hardcoded sleeps, `.skip`, or retries to paper over flaky tests.
+
+For repos without `.verify/config.yml` (or when diagnosing individual layers), inspect what this project contains. Read `references/stack-detection.md`
 for the full detection logic.
 
 **Quick summary:**

@@ -1,0 +1,45 @@
+# Diff-triggered Reliability Checklist (read from Trusted Baseline by dev-verify)
+# Each item triggers ONLY when a change touches one of its `paths` globs.
+# Keep concise (<40 items); every project-specific rule should link an `incident_ref`.
+
+items:
+  - id: property-test-invariants
+    paths:
+      - "**/parser*"
+      - "**/codec*"
+      - "**/serializ*"
+      - "**/normaliz*"
+      - "**/state_machine*"
+      - "**/billing*"
+      - "**/pricing*"
+      - "**/quota*"
+      - "**/retry*"
+    incident_ref: baseline-template
+    check: >-
+      Changes touch parsing/serialization, state transitions, financial/quota invariants, or idempotent retries.
+      Verify Property Tests (Hypothesis / fast-check / rapid / proptest) cover round-trip, invariant, or idempotency
+      properties rather than only hand-picked examples.
+
+  - id: differential-test-migration
+    paths:
+      - "**/migration*"
+      - "**/migrations/**"
+      - "**/adapter*"
+      - "**/compat*"
+      - "**/legacy*"
+    incident_ref: baseline-template
+    check: >-
+      Changes touch a migration, adapter, or compatibility boundary. If replacing an existing implementation,
+      verify a Differential Test compares old vs new outputs over randomized/sampled inputs with an explicit
+      approved-diff list.
+
+  - id: browser-e2e-and-lifecycle
+    paths:
+      - "web/src/**"
+      - "frontend/src/**"
+      - "src/components/**"
+      - "src/views/**"
+    incident_ref: baseline-template
+    check: >-
+      UI or frontend state changed. Verify real browser Smoke Verification (dev-browser) covers the changed flow,
+      and check DOM/event listener/timer cleanup on re-render or unmount.

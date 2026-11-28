@@ -47,6 +47,13 @@ Every project gets:
 
 6. **`.gitignore`** — comprehensive ignore file
 
+7. **Cross-agent verification skeleton (Tier 2 default, `gate: observe`)**:
+   - Run `dev-verify init --tier 2 --gate observe` (or `--tier 1` if explicitly requested as a core system) immediately after `git init` so every new project starts with:
+     - `.verify/config.yml` (tailored `smoke` <=90s and `full` commands)
+     - `.verify/checklist.yml` (diff-triggered reliability checklist)
+     - `REVIEW.md` (Trusted Baseline review rules + `Important / Nit / Pre-existing`)
+     - `.agents/skills/verify/SKILL.md` (with `.claude/skills/verify` symlink)
+
 ### Template: Go (`/scaffold go <name>`)
 
 ```
