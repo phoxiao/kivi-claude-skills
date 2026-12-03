@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Global chained commit-msg hook managed by kivi-claude-skills/tools/dev-verify.
-# 1) Chains repo-local .husky/commit-msg or .git/hooks/commit-msg first.
+# 1) Chains repo-local .husky/commit-msg, .githooks/commit-msg, or .git/hooks/commit-msg first.
 # 2) Runs dev-verify hook commit-msg "$1".
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -23,6 +23,7 @@ run_chained() {
 
 if [[ -n "$REPO_ROOT" ]]; then
   run_chained "${REPO_ROOT}/.husky/commit-msg" "$@"
+  run_chained "${REPO_ROOT}/.githooks/commit-msg" "$@"
   if [[ -n "$GIT_COMMON" ]]; then
     if [[ "$GIT_COMMON" != /* ]]; then
       GIT_COMMON="${REPO_ROOT}/${GIT_COMMON}"

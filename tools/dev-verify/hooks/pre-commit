@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Global chained pre-commit hook managed by kivi-claude-skills/tools/dev-verify.
-# 1) Chains repo-local .husky/pre-commit or .git/hooks/pre-commit first (never breaks project hooks).
+# 1) Chains repo-local .husky/pre-commit, .githooks/pre-commit, or .git/hooks/pre-commit first (never breaks project hooks).
 # 2) Runs dev-verify hook pre-commit.
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -23,6 +23,7 @@ run_chained() {
 
 if [[ -n "$REPO_ROOT" ]]; then
   run_chained "${REPO_ROOT}/.husky/pre-commit" "$@"
+  run_chained "${REPO_ROOT}/.githooks/pre-commit" "$@"
   if [[ -n "$GIT_COMMON" ]]; then
     if [[ "$GIT_COMMON" != /* ]]; then
       GIT_COMMON="${REPO_ROOT}/${GIT_COMMON}"
