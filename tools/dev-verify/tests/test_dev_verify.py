@@ -137,12 +137,39 @@ class DevVerifyRealGitTests(unittest.TestCase):
         husky_pre.write_text(f"#!/usr/bin/env bash\necho husky > '{husky_marker}'\n", encoding="utf-8")
         husky_pre.chmod(0o755)
 
+        githooks_dir = repo / ".githooks"
+        githooks_dir.mkdir()
+        githooks_pre_marker = repo / ".githooks_pre_ran"
+        githooks_pre = githooks_dir / "pre-commit"
+        githooks_pre.write_text(f"#!/usr/bin/env bash\necho githooks-pre > '{githooks_pre_marker}'\n", encoding="utf-8")
+        githooks_pre.chmod(0o755)
+
+        githooks_msg_marker = repo / ".githooks_msg_ran"
+        githooks_msg = githooks_dir / "commit-msg"
+        githooks_msg.write_text(
+            f"#!/usr/bin/env bash\necho \"$1\" > '{githooks_msg_marker}'\n",
+            encoding="utf-8",
+        )
+        githooks_msg.chmod(0o755)
+
         (repo / "a.txt").write_text("hello\n", encoding="utf-8")
         self._git(repo, "add", "a.txt", check=True)
         res = self._git(repo, "commit", "-m", "feat: test chaining")
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertTrue(marker.is_file())
         self.assertTrue(husky_marker.is_file())
+        self.assertTrue(githooks_pre_marker.is_file())
+        self.assertTrue(githooks_msg_marker.is_file())
+        self.assertIn("COMMIT_EDITMSG", githooks_msg_marker.read_text(encoding="utf-8"))
+
+        # Failing .githooks/pre-commit must block commit before dev-verify passes it
+        githooks_pre.write_text("#!/usr/bin/env bash\necho blocked-by-githooks >&2\nexit 1\n", encoding="utf-8")
+        githooks_pre.chmod(0o755)
+        (repo / "b.txt").write_text("world\n", encoding="utf-8")
+        self._git(repo, "add", "b.txt", check=True)
+        blocked = self._git(repo, "commit", "-m", "feat: blocked by githooks")
+        self.assertNotEqual(blocked.returncode, 0)
+        self.assertIn("blocked-by-githooks", blocked.stderr)
 
     def test_tier2_receipt_binding_pre_stage_post_edit_and_partial_stage(self) -> None:
         repo = self._make_repo("tier2-enforce")
