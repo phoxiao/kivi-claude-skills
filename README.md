@@ -48,6 +48,7 @@ claude --plugin-dir ./path/to/kivi-claude-skills
 | `verify-init` | Onboard a repository to the cross-agent `dev-verify` verification protocol (Tier 1/2, Repo or Local-Overlay mode) |
 | `verify-review` | Independent single-reviewer multi-round code review from Trusted Baseline with `Important / Nit / Pre-existing` gating |
 | `verify-retro` | Scan git reverts, follow-up fixes, and audit logs to graduate repeatable misses into rules and prune rule bloat |
+| `grilling` | Plain-language, visual-first user interview to settle design decisions before building |
 
 ## Usage
 
