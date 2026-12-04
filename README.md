@@ -49,6 +49,7 @@ claude --plugin-dir ./path/to/kivi-claude-skills
 | `verify-review` | Independent single-reviewer multi-round code review from Trusted Baseline with `Important / Nit / Pre-existing` gating |
 | `verify-retro` | Scan git reverts, follow-up fixes, and audit logs to graduate repeatable misses into rules and prune rule bloat |
 | `grilling` | Plain-language, visual-first user interview to settle design decisions before building |
+| `wayfinder` | Multi-session planning map of decision tickets with plain-language summaries and visual roadmaps |
 
 ## Usage
 

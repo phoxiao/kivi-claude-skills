@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wayfinder"
+  short_description: "Map a large effort as decision tickets with plain-language summaries and visual roadmaps"
+policy:
+  allow_implicit_invocation: false
