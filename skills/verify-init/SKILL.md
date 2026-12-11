@@ -7,7 +7,7 @@ description: Onboard any repository into the cross-agent dev-verify verification
 
 ## Purpose
 
-Set up a repository with the cross-agent verification protocol (`.verify/config.yml`, `.verify/checklist.yml`, `REVIEW.md`, `.agents/skills/verify/SKILL.md` + `.claude/skills/verify` symlink, and `.verify/feature-map.md` for Tier 1) — or zero-intrusion Local-Overlay files for company/third-party repos.
+Set up a repository with the cross-agent verification protocol (`.verify/config.yml`, `.verify/checklist.yml`, `REVIEW.md`, `.agents/skills/verify/SKILL.md` + `.claude/skills/verify` and `.qoder/skills/verify` symlinks, and `.verify/feature-map.md` for Tier 1) — or zero-intrusion Local-Overlay files for company/third-party repos.
 
 ## Workflow
 

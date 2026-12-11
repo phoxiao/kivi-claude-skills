@@ -23,7 +23,7 @@ description: Run an independent single-reviewer multi-round code review against 
    - Read baseline `REVIEW.md` using `git show <baseline_ref>:REVIEW.md` (or overlay path in Local-Overlay Mode).
    - If `staged_scope` is `empty`, ask the author/orchestrator to stage the target changes (or inspect working diff if reviewing pre-stage).
 
-2. **Spawn a fresh read-only independent reviewer subagent** with:
+2. **Spawn a fresh read-only independent reviewer subagent** (e.g., `verify-reviewer` on Qoder, or a fresh read-only subagent on Claude Code / Codex / Antigravity) with:
    - Exact baseline `REVIEW.md` text
    - Matched checklist items from `dev-verify checklist --staged`
    - The staged diff (`git diff --cached`)

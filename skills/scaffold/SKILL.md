@@ -52,7 +52,7 @@ Every project gets:
      - `.verify/config.yml` (tailored `smoke` <=90s and `full` commands)
      - `.verify/checklist.yml` (diff-triggered reliability checklist)
      - `REVIEW.md` (Trusted Baseline review rules + `Important / Nit / Pre-existing`)
-     - `.agents/skills/verify/SKILL.md` (with `.claude/skills/verify` symlink)
+     - `.agents/skills/verify/SKILL.md` (with `.claude/skills/verify` and `.qoder/skills/verify` symlinks)
 
 ### Template: Go (`/scaffold go <name>`)
 

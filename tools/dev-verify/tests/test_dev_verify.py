@@ -70,7 +70,7 @@ class DevVerifyRealGitTests(unittest.TestCase):
     def _commit_assets(self, repo: Path, tier: int, gate: str, smoke_cmd: str = "true") -> None:
         res = self._cli(repo, "init", "--tier", str(tier), "--gate", gate, "--smoke-cmd", smoke_cmd)
         self.assertEqual(res.returncode, 0, res.stderr)
-        self._git(repo, "add", ".verify", "REVIEW.md", ".agents", ".claude", check=True)
+        self._git(repo, "add", ".verify", "REVIEW.md", ".agents", ".claude", ".qoder", check=True)
         c = self._git(repo, "commit", "-m", f"chore(verify): init tier {tier} {gate}")
         self.assertEqual(c.returncode, 0, c.stderr)
 
@@ -107,6 +107,7 @@ class DevVerifyRealGitTests(unittest.TestCase):
             # Zero files added to repo working tree!
             self.assertFalse((repo / ".verify").exists())
             self.assertFalse((repo / "REVIEW.md").exists())
+            self.assertFalse((repo / ".qoder").exists())
             self.assertEqual(self._git(repo, "status", "--short", check=True).stdout.strip(), "")
 
         # Enforce gate still works on company repo via Local-Overlay
@@ -387,6 +388,29 @@ class DevVerifyRealGitTests(unittest.TestCase):
         restamped = core.upsert_verified_trailer(stamped, "smoke, review")
         self.assertEqual(restamped.count("Verified:"), 1)
         self.assertIn("Verified: smoke, review", restamped)
+
+    def test_qoder_skill_symlink_and_asset_protection(self) -> None:
+        repo = self._make_repo("qoder-compat")
+        self._commit_assets(repo, tier=2, gate="enforce", smoke_cmd="true")
+
+        # Repo Mode init creates .qoder/skills/verify -> ../../.agents/skills/verify
+        qoder_link = repo / ".qoder" / "skills" / "verify"
+        self.assertTrue(qoder_link.is_symlink())
+        self.assertEqual(os.readlink(qoder_link), "../../.agents/skills/verify")
+        self.assertTrue((qoder_link / "SKILL.md").is_file())
+        self.assertEqual(
+            (qoder_link / "SKILL.md").read_text(encoding="utf-8"),
+            (repo / ".agents" / "skills" / "verify" / "SKILL.md").read_text(encoding="utf-8"),
+        )
+
+        # Tampering with .qoder/skills/verify symlink alongside production code on main is BLOCKED
+        qoder_link.unlink()
+        qoder_link.symlink_to("../../.agents/skills/other")
+        (repo / "app.py").write_text("X = 1\n", encoding="utf-8")
+        self._git(repo, "add", ".qoder/skills/verify", "app.py", check=True)
+        mixed = self._git(repo, "commit", "-m", "feat: mix qoder verify skill and code")
+        self.assertNotEqual(mixed.returncode, 0)
+        self.assertIn("Mixed commit on default branch", mixed.stderr)
 
 
 if __name__ == "__main__":

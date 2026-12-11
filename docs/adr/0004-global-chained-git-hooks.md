@@ -2,7 +2,7 @@
 
 Status: accepted
 
-To prevent verification from being bypassed when switching between Claude Code, Codex, Antigravity, and plain terminal commits, we mount the Commit Gate through a global `core.hooksPath` managed by `kivi-claude-skills` rather than per-agent hooks or manual per-repo installation.
+To prevent verification from being bypassed when switching between Claude Code, Codex, Antigravity, Qoder, and plain terminal commits, we mount the Commit Gate through a global `core.hooksPath` managed by `kivi-claude-skills` rather than per-agent hooks or manual per-repo installation.
 
 ## Consequences
 

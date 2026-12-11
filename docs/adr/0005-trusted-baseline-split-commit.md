@@ -4,7 +4,7 @@ Status: accepted
 
 Changes must never be allowed to weaken the checks that judge them. When working on a feature branch, verification rules and `REVIEW.md` are read directly from the default branch (`git show <base>:<path>`). However, several owned repositories have no remote or PR workflow and are developed directly on `main`.
 
-For direct-on-main commits, the Trusted Baseline is `HEAD`, and the Commit Gate blocks any single commit that mixes production code changes with Verification Asset changes (`.verify/`, `REVIEW.md`, `.agents/skills/verify/`), requiring rule updates to be committed separately and explicitly.
+For direct-on-main commits, the Trusted Baseline is `HEAD`, and the Commit Gate blocks any single commit that mixes production code changes with Verification Asset changes (`.verify/`, `REVIEW.md`, `.agents/skills/verify/`, `.claude/skills/verify/`, `.qoder/skills/verify/`), requiring rule updates to be committed separately and explicitly.
 
 ## Considered Options
 
