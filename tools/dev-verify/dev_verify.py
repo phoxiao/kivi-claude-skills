@@ -394,13 +394,14 @@ def cmd_init(args: argparse.Namespace) -> int:
         else:
             print(f"[dev-verify:init] Kept existing {path} (use --force to overwrite)")
 
-    # Symlink .claude/skills/verify -> ../../.agents/skills/verify
-    claude_skills = repo / ".claude" / "skills"
-    claude_skills.mkdir(parents=True, exist_ok=True)
-    claude_link = claude_skills / "verify"
-    if not claude_link.exists() and not claude_link.is_symlink():
-        claude_link.symlink_to(Path("..") / ".." / ".agents" / "skills" / "verify")
-        print(f"[dev-verify:init] Linked {claude_link} -> ../../.agents/skills/verify")
+    # Symlink .claude/skills/verify and .qoder/skills/verify -> ../../.agents/skills/verify
+    for agent_dir in (".claude", ".qoder"):
+        agent_skills = repo / agent_dir / "skills"
+        agent_skills.mkdir(parents=True, exist_ok=True)
+        agent_link = agent_skills / "verify"
+        if not agent_link.exists() and not agent_link.is_symlink():
+            agent_link.symlink_to(Path("..") / ".." / ".agents" / "skills" / "verify")
+            print(f"[dev-verify:init] Linked {agent_link} -> ../../.agents/skills/verify")
 
     print(f"[dev-verify:init] Initialized Repo Mode (Tier {tier}, gate={gate}) in {repo}")
     return 0

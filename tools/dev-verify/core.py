@@ -54,6 +54,7 @@ DEFAULT_ASSET_GLOBS = [
     "REVIEW.md",
     ".agents/skills/verify/**",
     ".claude/skills/verify/**",
+    ".qoder/skills/verify/**",
 ]
 
 SECRET_FILENAME_PATTERNS = [

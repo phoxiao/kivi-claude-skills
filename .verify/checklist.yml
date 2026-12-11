@@ -23,5 +23,5 @@ items:
       - "skills/**"
     incident_ref: ADR-0001
     check: >-
-      Verify SKILL.md frontmatter is valid, references work across Claude Code / Codex / Antigravity,
+      Verify SKILL.md frontmatter is valid, references work across Claude Code / Codex / Antigravity / Qoder,
       and README.md reflects any added or renamed skills.
